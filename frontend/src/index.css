@@ -1,0 +1,289 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-navy-950: #090d16;
+  --color-navy-900: #1e293b;
+  --color-navy-800: #334155;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+}
+
+@layer base {
+  html,
+  body {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: transparent;
+    color: #0f172a;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    transition: color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html.dark body {
+    color: #f1f5f9;
+  }
+
+  button,
+  [role='button'] {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Prevent iOS auto-zoom on form inputs */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  @media (min-width: 640px) {
+    input,
+    select,
+    textarea {
+      font-size: 0.875rem;
+    }
+  }
+}
+
+/* Smooth custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.7);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.9);
+}
+
+/* 3D Glassmorphism cards (Light + Dark mode!) */
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 12px 32px -12px rgba(15, 23, 42, 0.14),
+    0 2px 6px rgba(59, 130, 246, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+html.dark .glass-card {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 18px 40px -14px rgba(2, 6, 23, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.glass-dark {
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 20px 45px -15px rgba(2, 6, 23, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Smooth Dark Mode adaptation for inner pages & modals */
+html.dark main .bg-white,
+html.dark .fixed .bg-white {
+  background-color: rgba(15, 23, 42, 0.82) !important;
+  color: #f1f5f9;
+}
+
+html.dark main .bg-slate-50,
+html.dark main .bg-slate-50\/70,
+html.dark main .bg-slate-50\/80,
+html.dark main .bg-slate-50\/90,
+html.dark main .bg-gray-50 {
+  background-color: rgba(30, 41, 59, 0.62) !important;
+}
+
+html.dark main .bg-slate-100,
+html.dark main .bg-gray-100 {
+  background-color: rgba(30, 41, 59, 0.85) !important;
+}
+
+html.dark main .border-slate-200,
+html.dark main .border-slate-200\/80,
+html.dark main .border-slate-200\/70,
+html.dark main .border-slate-200\/60,
+html.dark main .border-slate-100,
+html.dark main .border-gray-100,
+html.dark main .border-gray-200,
+html.dark main .border-gray-300,
+html.dark main .border-slate-300,
+html.dark .fixed .border-slate-200,
+html.dark .fixed .border-slate-100,
+html.dark .fixed .border-slate-300 {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html.dark main .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+html.dark main .divide-slate-200\/70 > :not([hidden]) ~ :not([hidden]),
+html.dark main .divide-slate-200\/60 > :not([hidden]) ~ :not([hidden]),
+html.dark main .divide-gray-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark main .text-slate-900,
+html.dark main .text-navy-900,
+html.dark main .text-gray-900,
+html.dark .fixed .text-slate-900 {
+  color: #f8fafc !important;
+}
+
+html.dark main .text-slate-800,
+html.dark main .text-slate-700,
+html.dark main .text-gray-700,
+html.dark main .text-gray-800,
+html.dark .fixed .text-slate-700,
+html.dark .fixed .text-slate-800 {
+  color: #cbd5e1 !important;
+}
+
+html.dark main .text-slate-600,
+html.dark main .text-slate-500,
+html.dark main .text-gray-600,
+html.dark main .text-gray-500,
+html.dark .fixed .text-slate-500,
+html.dark .fixed .text-slate-600 {
+  color: #94a3b8 !important;
+}
+
+html.dark main input,
+html.dark main select,
+html.dark main textarea,
+html.dark .fixed input,
+html.dark .fixed select,
+html.dark .fixed textarea {
+  background-color: rgba(30, 41, 59, 0.9) !important;
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+html.dark main table th,
+html.dark main table td.sticky {
+  background-color: rgba(15, 23, 42, 0.95) !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark main .bg-indigo-50,
+html.dark main .bg-blue-50,
+html.dark main .bg-blue-50\/40,
+html.dark main .bg-blue-50\/70,
+html.dark main .bg-emerald-50,
+html.dark main .bg-emerald-50\/40,
+html.dark main .bg-amber-50,
+html.dark main .bg-rose-50,
+html.dark main .bg-violet-50,
+html.dark main .bg-cyan-50 {
+  background-color: rgba(30, 41, 59, 0.72) !important;
+}
+
+html.dark main .hover\:bg-slate-50:hover,
+html.dark main .hover\:bg-slate-50\/70:hover,
+html.dark main .hover\:bg-gray-50:hover,
+html.dark main .hover\:bg-slate-100:hover {
+  background-color: rgba(51, 65, 85, 0.55) !important;
+}
+
+/* 3D Floating Orb & Rotating Cube Animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(28px, -22px, 0) scale(1.06); }
+}
+
+@keyframes floatMid {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-26px, 24px, 0) scale(1.05); }
+}
+
+@keyframes floatFast {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(20px, 18px, 0) scale(0.95); }
+}
+
+.orb-float-slow { animation: floatSlow 14s ease-in-out infinite; }
+.orb-float-mid { animation: floatMid 11s ease-in-out infinite; }
+.orb-float-fast { animation: floatFast 9s ease-in-out infinite; }
+
+.cube-stage {
+  perspective: 720px;
+}
+
+@keyframes spin3D {
+  0% { transform: rotateX(18deg) rotateY(0deg) rotateZ(8deg); }
+  50% { transform: rotateX(36deg) rotateY(180deg) rotateZ(-8deg); }
+  100% { transform: rotateX(18deg) rotateY(360deg) rotateZ(8deg); }
+}
+
+.cube-3d {
+  width: 92px;
+  height: 92px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.42), rgba(139, 92, 246, 0.34));
+  border: 1.5px solid rgba(255, 255, 255, 0.38);
+  box-shadow: 0 22px 48px rgba(56, 189, 248, 0.28), inset 0 0 24px rgba(255, 255, 255, 0.26);
+  transform-style: preserve-3d;
+  animation: spin3D 16s linear infinite;
+}
+
+.cube-3d-sm {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  animation-duration: 12s;
+  animation-direction: reverse;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float {
+  animation: floatBob 4.5s ease-in-out infinite;
+}
