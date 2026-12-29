@@ -90,7 +90,7 @@ const registerUser = async (req, res) => {
           emailSent: emailStatus.sent,
           message: emailStatus.sent
             ? 'Verification code sent to your email. Please verify to activate your account.'
-            : 'Account pending verification. SMTP is not configured yet — check the backend terminal for your 6-digit code.',
+            : 'Account pending verification. Email delivery is not configured yet (set BREVO_API_KEY + EMAIL_FROM on the server).',
         });
       }
 
@@ -125,9 +125,10 @@ const registerUser = async (req, res) => {
       emailSent: emailStatus.sent,
       message: emailStatus.sent
         ? 'Verification code sent to your email. Please enter the 6-digit code to activate your account.'
-        : 'Account created! SMTP is not configured yet — check the backend terminal for your 6-digit verification code.',
+        : 'Account created! Email delivery is not configured yet (set BREVO_API_KEY + EMAIL_FROM on the server).',
     });
   } catch (error) {
+    console.error('[REGISTER ERROR]', error.message);
     res.status(500).json({ message: 'Registration failed. Please try again.' });
   }
 };
@@ -224,9 +225,10 @@ const resendVerification = async (req, res) => {
       emailSent: emailStatus.sent,
       message: emailStatus.sent
         ? 'A new 6-digit verification code has been sent to your email.'
-        : 'New code generated! Check the backend terminal (SMTP not configured yet).',
+        : 'Email delivery is not configured yet (set BREVO_API_KEY + EMAIL_FROM on the server).',
     });
   } catch (error) {
+    console.error('[RESEND OTP ERROR]', error.message);
     res.status(500).json({ message: 'Could not resend verification code.' });
   }
 };
@@ -374,9 +376,10 @@ const forgotPassword = async (req, res) => {
       emailSent: emailStatus.sent,
       message: emailStatus.sent
         ? 'A 6-digit password reset code has been sent to your email.'
-        : 'Reset code generated! Check the backend terminal (SMTP not configured yet).',
+        : 'Email delivery is not configured yet (set BREVO_API_KEY + EMAIL_FROM on the server).',
     });
   } catch (error) {
+    console.error('[FORGOT PASSWORD ERROR]', error.message);
     res.status(500).json({ message: 'Could not process reset request.' });
   }
 };
